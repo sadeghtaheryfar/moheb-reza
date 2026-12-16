@@ -105,6 +105,16 @@ body {
   pointer-events: none;
 }
 
+.header-portrait {
+  position: absolute;
+  top: 0;
+  left: calc(var(--u) * 58);
+  width: calc(var(--u) * 1);
+  height: calc(var(--u) * 1);
+  overflow: visible;
+  pointer-events: none;
+}
+
 .pattern-header {
   top: 0;
   right: calc(var(--lobe) - calc(var(--u) * 170));
@@ -117,7 +127,7 @@ body {
 .brand {
   position: absolute;
   top: calc(var(--u) * 10);
-  right: calc(var(--lobe) - calc(var(--u) * 48));
+  right: calc(var(--lobe) - calc(var(--u) * 42));
   width: calc(var(--u) * 96);
   height: calc(var(--u) * 96);
 }
@@ -1073,7 +1083,7 @@ body {
   }
 
   :root {
-    --lobe: calc(var(--u) * 104);
+    --lobe: calc(var(--u) * 136);
   }
 
   .only-wide {
@@ -1085,6 +1095,10 @@ body {
     display: none;
   }
 
+  .header-portrait {
+    left: var(--lobe);
+  }
+
   .header-inner,
   .footer-inner {
     width: min(100%, calc(var(--u) * 1280));
@@ -1094,7 +1108,7 @@ body {
   .header-inner {
     justify-content: flex-start;
     padding-block: 0 calc(var(--u) * 4);
-    padding-inline: calc(var(--lobe) + calc(var(--u) * 169)) calc(var(--u) * 24);
+    padding-inline: calc(var(--lobe) + calc(var(--u) * 137)) calc(var(--u) * 24);
   }
 
   .nav {

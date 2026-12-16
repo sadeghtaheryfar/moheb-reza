@@ -1,7 +1,7 @@
-const HEADER_WIDE =
-  "M-6000 74H-168C-132 74 -110 80 -90 92C-70 104 -60 122 -34 126.5C-6 130 36 124 58 112C72 104 78 90 90 89C104 88 100 79.5 120 79.5H6000";
-const HEADER_COMPACT =
+const HEADER_LINE =
   "M-6000 74H-118C-92 74 -86 84 -70 98C-54 113 -32 121 0 121C32 121 54 113 70 98C86 84 92 74 118 74H6000";
+const HEADER_LOBE =
+  "M-118 74C-92 74 -86 84 -70 98C-54 113 -32 121 0 121C32 121 54 113 70 98C86 84 92 74 118 74";
 
 const FOOTER_START =
   "M-4 552C0 570 10 575 26 579C52 584 80 592 97 611C120 610 144 610 161 624.5H6000";
@@ -24,17 +24,51 @@ export function HeaderFrame() {
     <svg className="header-frame" viewBox="0 0 1 1" aria-hidden="true">
       <defs>
         <Gold id="gold-header" />
-        <linearGradient id="header-fill" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="header-fill" gradientUnits="userSpaceOnUse" x1="0" y1="-10" x2="0" y2="121">
           <stop offset="0" stopColor="#02341f" />
           <stop offset="1" stopColor="#013b21" />
         </linearGradient>
       </defs>
-      {[HEADER_WIDE, HEADER_COMPACT].map((d, i) => (
-        <g key={d} className={i ? "only-compact" : "only-wide"}>
-          <path d={`${d}V-10H-6000Z`} fill="url(#header-fill)" />
-          <path d={d} fill="none" stroke="url(#gold-header)" strokeWidth="1.6" />
+      <path d={`${HEADER_LINE}V-10H-6000Z`} fill="url(#header-fill)" />
+      <path d={HEADER_LINE} fill="none" stroke="url(#gold-header)" strokeWidth="1.6" />
+    </svg>
+  );
+}
+
+export function HeaderPortrait() {
+  const src = "/images/leaders.webp";
+  return (
+    <svg className="header-portrait" viewBox="0 0 1 1" aria-hidden="true">
+      <defs>
+        <Gold id="gold-portrait" />
+        <radialGradient id="portrait-glow">
+          <stop offset="0" stopColor="#5fb878" stopOpacity=".6" />
+          <stop offset=".55" stopColor="#2f8a52" stopOpacity=".32" />
+          <stop offset="1" stopColor="#2f8a52" stopOpacity="0" />
+        </radialGradient>
+        <clipPath id="portrait-clip">
+          <path d={`${HEADER_LOBE}V0H-118Z`} />
+        </clipPath>
+        <linearGradient id="portrait-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset=".7" stopColor="#fff" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <mask id="portrait-mask" maskUnits="userSpaceOnUse" x="-48" y="6" width="96" height="67">
+          <rect x="-48" y="6" width="96" height="67" fill="url(#portrait-fade)" />
+        </mask>
+      </defs>
+      <g className="only-wide">
+        <path d={`${HEADER_LOBE}V72H-118Z`} fill="url(#header-fill)" />
+        <g clipPath="url(#portrait-clip)">
+          <ellipse cy="52" rx="112" ry="66" fill="url(#portrait-glow)" />
+          <image href={src} x="-83" y="6" width="166" height="115.6" />
         </g>
-      ))}
+        <path d={HEADER_LOBE} fill="none" stroke="url(#gold-portrait)" strokeWidth="1.6" />
+      </g>
+      <g className="only-compact">
+        <ellipse cy="36" rx="56" ry="36" fill="url(#portrait-glow)" />
+        <image href={src} x="-48" y="6" width="96" height="67" mask="url(#portrait-mask)" />
+      </g>
     </svg>
   );
 }

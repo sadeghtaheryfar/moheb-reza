@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { navItems, routes } from "@/config/routes";
-import { HeaderFrame } from "@/components/frames";
+import { HeaderFrame, HeaderPortrait } from "@/components/frames";
 import { LoginIcon, MenuIcon, NavGlyph } from "@/components/icons";
 
 export function Header() {
@@ -40,6 +40,7 @@ export function Header() {
     <header className="header">
       <div className="header-inner">
         <HeaderFrame />
+        <HeaderPortrait />
         <span className="pattern pattern-header" aria-hidden="true" />
 
         <Link href={routes.home} className="brand" aria-label="هیئت محبان امام رضا، صفحه اصلی">
@@ -98,7 +99,7 @@ export function Header() {
           </Link>
         </div>
 
-        <Link href={routes.login} className="login-btn">
+        <Link href={routes.login} className="login-btn" hidden>
           <LoginIcon className="login-ico" />
           <span>
             ورود<span className="login-rest"> به سامانه</span>
