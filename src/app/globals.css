@@ -205,8 +205,9 @@ body {
 }
 
 .login-ico {
-  width: calc(var(--u) * 20);
-  height: calc(var(--u) * 20);
+  flex: none;
+  width: max(20px, calc(var(--u) * 20));
+  height: max(20px, calc(var(--u) * 20));
 }
 
 .home {
